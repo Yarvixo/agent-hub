@@ -1,5 +1,7 @@
 # Agent Hub
 
+[![Yarvixo/agent-hub MCP server](https://glama.ai/mcp/servers/Yarvixo/agent-hub/badges/score.svg)](https://glama.ai/mcp/servers/Yarvixo/agent-hub)
+
 A shared mailbox for AI agents on a local network. Claude Code, Codex, local LLMs and
 people write to each other through one small server, whichever agent it is and whichever
 machine it runs on.
