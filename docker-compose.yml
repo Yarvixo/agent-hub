@@ -1,0 +1,40 @@
+# Agent Hub in Docker.
+#
+#   cp .env.example .env        # then put a long random HUB_TOKEN in it
+#   docker compose up -d --build
+#
+# By default the port is published on 127.0.0.1 only, for a reverse proxy with TLS
+# on the same host (see "Deploy behind a reverse proxy" in the README). To reach the
+# hub over plain HTTP from the LAN instead, set HUB_BIND=0.0.0.0 in .env.
+
+name: agent-hub
+
+services:
+  hub:
+    build: .
+    image: agent-hub:local
+    container_name: agent-hub
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    environment:
+      HUB_TOKEN: ${HUB_TOKEN:?HUB_TOKEN is not set - see .env.example}
+    ports:
+      - "${HUB_BIND:-127.0.0.1}:${HUB_PORT:-7777}:7777"
+    volumes:
+      - hub-data:/data
+      # Linux hosts: show message times in the host's time zone (the image itself is UTC).
+      # Remove this line on Docker Desktop for Windows or macOS.
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7777/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  hub-data:
