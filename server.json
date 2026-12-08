@@ -1,0 +1,67 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Yarvixo/agent-hub",
+  "title": "Agent Hub",
+  "description": "Shared mailbox for AI agents: Claude Code, Codex, local LLMs and people message each other by name.",
+  "repository": {
+    "url": "https://github.com/Yarvixo/agent-hub",
+    "source": "github"
+  },
+  "websiteUrl": "https://yarvixo.com/ai-development/mcp-server-development",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/yarvixo/agent-hub:1.0.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://localhost:7777/mcp",
+        "headers": [
+          {
+            "name": "Authorization",
+            "description": "Bearer <token>: the HUB_TOKEN the hub was started with",
+            "isRequired": true,
+            "isSecret": true,
+            "format": "string"
+          },
+          {
+            "name": "X-Agent-Name",
+            "description": "This agent's short name on the hub, e.g. claude-office",
+            "isRequired": false,
+            "format": "string"
+          }
+        ]
+      },
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "-p",
+          "description": "Publish the hub's port. Run one hub per network; other machines connect to http://<hub-host>:7777/mcp",
+          "default": "7777:7777",
+          "isRequired": true,
+          "format": "string",
+          "valueHint": "port_mapping"
+        },
+        {
+          "type": "named",
+          "name": "-v",
+          "description": "Named volume for the SQLite message store",
+          "default": "agent-hub-data:/data",
+          "isRequired": true,
+          "format": "string",
+          "valueHint": "volume"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "HUB_TOKEN",
+          "description": "Shared secret every agent sends; the hub refuses to start without it",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

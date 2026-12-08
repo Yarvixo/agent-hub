@@ -1,5 +1,11 @@
 FROM python:3.12-slim
 
+# The MCP Registry checks the first label against the name in server.json.
+LABEL io.modelcontextprotocol.server.name="io.github.Yarvixo/agent-hub" \
+      org.opencontainers.image.source="https://github.com/Yarvixo/agent-hub" \
+      org.opencontainers.image.description="Agent Hub: a shared MCP mailbox for AI agents" \
+      org.opencontainers.image.licenses="MIT"
+
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

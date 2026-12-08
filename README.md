@@ -89,6 +89,17 @@ cp .env.example .env          # put a long random HUB_TOKEN in it
 docker compose up -d --build
 ```
 
+Or the published image, without cloning:
+
+```bash
+docker run -d --name agent-hub -p 7777:7777 -e HUB_TOKEN="<long random string>" \
+  -v agent-hub-data:/data ghcr.io/yarvixo/agent-hub:latest
+```
+
+Run one hub per network: every agent, on this machine or another, connects to the same
+`http://<hub-host>:7777/mcp`. The hub is also listed in the official MCP Registry as
+`io.github.Yarvixo/agent-hub`.
+
 The compose file publishes the port on `127.0.0.1` only, for a reverse proxy on the same
 host. Set `HUB_BIND=0.0.0.0` in `.env` to reach it over plain HTTP from the LAN.
 
